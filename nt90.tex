@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\BG}{B_G}
+\newcommand{\BF}{B_F}
+\newcommand{\cA}{c_A}
+
+\title{Symmetric additive 2-bases with range $(2/7)k^2$}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set $B$ of non-negative integers is an additive $2$-basis for $n$ if every integer in $[0,n]$ is the sum of two elements of $B$. The basis is symmetric if $B=\max B-B$; a symmetric basis that covers $[0,\max B]$ covers $[0,2\max B]$, so it is restricted: its range, the largest $n$ for which it is a $2$-basis for $n$, is $2\max B$. We construct, for every $h\ge1$, a symmetric $2$-basis with $k=28h+1$ elements and range $n=224h^2+56h=(2k^2+10k-12)/7$, and we deduce that for every $k\ge1$ there is a symmetric $2$-basis with $k$ elements and range at least $(2k^2+10k-404)/7$. The sets consist of a preamble, an arithmetic progression and the mirror image of the preamble, as in the stride bases of Mossige, Robinson, and Challis and Robinson; here the preamble is given explicitly for every stride $s\equiv1\pmod 8$, by two intervals and four arithmetic progressions, and the proof is by hand. To our knowledge the best published lower bound for symmetric 2-bases is Kl{\o}ve's $(6/23)k^2+O(k)$. We also compare the construction with the exact values known for $k\le48$. In the language of sparse arrays, the sets are symmetric arrays with contiguous sum co-array and asymptotic redundancy $7/4$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} additive basis, postage stamp problem, symmetric basis, restricted basis, sum co-array, sparse array.
+
+\noindent\textbf{MSC 2020:} 11B13 (primary); 11B75, 94A12 (secondary).
+
+\section{Introduction}
+
+A set $B$ of non-negative integers with $0\in B$ is an \emph{additive $2$-basis for $n$} if every integer in $[0,n]$ is a sum $b+b'$ of two, not necessarily distinct, elements of $B$. The postage stamp problem for two stamps asks for the largest such $n$ among sets of $k$ elements; we write $n_2(k)$ for it, and we count the element $0$ in $k$. A simple construction gives $\liminf_k n_2(k)/k^2\ge1/4$ \cite{Ro37}; the constant was raised to $5/18$ by H\"ammerer and Hofmeister \cite{HH76}, to $2/7$ by Mrose \cite{Mr79}, and to $85/294$ by Kohonen \cite{Ko17}. Kl{\o}ve and Mossige gave a second construction with constant $2/7$ \cite[Appendix]{Mo81}. Habsieger \cite{Ha14} surveys the methods for upper bounds and lowers the bound for general bases to $0.46906$.
+
+\paragraph{Symmetric and restricted bases.} The \emph{range} $n(B)$ of a finite set $B$ is the largest $n$ for which $B$ is a $2$-basis for $n$. Since $2\max B$ is the largest element of $B+B$, we have $n(B)\le2\max B$; the set is \emph{restricted} if $n(B)=2\max B$, and \emph{symmetric} if $B=\max B-B$. A symmetric set with $n(B)\ge\max B$ is restricted (Rohrbach; see \cite{Ko14} and Lemma~\ref{lem:refl} below). Kl{\o}ve \cite{Kl80} constructed symmetric bases with $n\ge(6/23)k^2+O(k)$. The $2/7$ bases of Mrose and of Kl{\o}ve and Mossige are neither symmetric nor restricted: in the forms given by Kohonen \cite[Examples~2 and~3]{Ko17} the largest element is about $10t^2$ and $11t^2$, while the range is about $14t^2$. Kl{\o}ve \cite[p.~180]{Kl80} notes that the Kl{\o}ve--Mossige set is closely related to his construction, having the form of his sets without the block that mirrors the initial one, and Rajam\"aki and Koivunen \cite[Table~IV]{RK21} list the corresponding array as not symmetric and without a contiguous sum co-array.
+
+The extremal restricted bases are known for $k\le48$, through Kohonen's exhaustive searches up to $k=42$ \cite{Ko14} and $k=48$ \cite{Ko15}; the values are sequence A006638 in the OEIS \cite{OEIS}, whose $j$-th term is the largest range of a restricted basis with $k=j+1$ elements. Symmetric bases built from a short initial set (the \emph{preamble}), an arithmetic progression of difference $s$ (the \emph{stride}) and the mirror image of the preamble were studied by Mossige \cite{Mo91} (as described in \cite{CR10}), by Robinson \cite{Rob09} and by Challis and Robinson \cite{CR10}; Mossige's table of extremal symmetric bases for $16\le k\le31$ \cite[Table~4]{Mo81} consists of bases of this shape and includes the five sets of Proposition~\ref{prop:exact}. For each fixed stride these constructions give a range linear in $k$; the preambles were found by computer search, up to stride $26$ \cite{CR10}, and no asymptotic constant follows from them. Robinson \cite{Rob09} remarked that his bases suggest $n_2(k)$ of about $5k^2/16$.
+
+\paragraph{Arrays.} In array signal processing a set $B$ of $N=k$ sensor positions has the \emph{aperture} $\max B$, the sum co-array $B+B$ and the difference co-array $B-B$. Rajam\"aki and Koivunen \cite{RK21} study, for active sensing, the arrays with a contiguous sum co-array, that is, restricted bases, and call an extremal one a \emph{restricted minimum-redundancy array}. With $H=n(B)+1$ the redundancy is $R=N(N+1)/(2H)$, and the asymptotic redundancy is $R_\infty=\lim N^2/(2H)$. Their Theorem~1 states $1.190<R_\infty<1.917$ for the restricted minimum-redundancy array; the upper value $23/12$ comes from Kl{\o}ve's constant $6/23$, the lower one from Yu's bound for restricted bases \cite{Yu09}, as used in the proof of \cite[Theorem~1]{RK21}.
+
+To our knowledge the best published lower bound for symmetric $2$-bases, and the best published explicit one for restricted $2$-bases, is Kl{\o}ve's $(6/23)k^2+O(k)$ \cite{Kl80}; Rajam\"aki and Koivunen write that lower asymptotic redundancy with a contiguous sum co-array remains to be explored \cite[Section~9.3.3.3]{RK26}. Theorem~\ref{thm:main} and Corollary~\ref{cor:every} give $n\ge(2k^2+10k-404)/7$ for every $k$, that is $R_\infty\le7/4$. An unrefereed manuscript of December 2026 \cite{DL26} claims $\liminf_k n_2(k)/k^2\ge\pi/8$, through restricted sets that are not claimed to be symmetric and are not given explicitly; if this holds, it exceeds $2/7$ and every published lower bound. The present paper concerns explicit symmetric bases, for which, to our knowledge, no lower bound above $6/23$ is published or claimed. Yan and Zhao \cite{YZ26} prove, in a computer-assisted preprint, that among the symmetric Kl{\o}ve--Mossige arrays of \cite[Definition~11]{RK21} with a contiguous sum co-array those of largest aperture are Kl{\o}ve arrays \cite[Definition~12]{RK21}, for every number $N$ of sensors; the sets $\BG(h,12h-2)$ of Theorem~\ref{thm:main} lie outside that class, since their aperture $(N^2+5N-6)/7$ exceeds $(3N^2+18N-19)/23$, which bounds the aperture of a Kl{\o}ve array with $N$ sensors \cite{YZ26}.
+
+\subsection*{Results}
+
+For integers $h\ge1$ put $s=8h+1$, $A=8h^2+16h+1$ and
+\begin{equation}\label{eq:PG}
+\begin{split}
+P_G(h)=[0,2h-1]\cup[4h-1,6h-1]\cup\{A\}\cup\bigcup_{i=0}^{h}\{\,&2h-1+i(s+1),\ 4h-1+i(s-1),\\
+&6h-1+i(s+1),\ (i+1)(s-1)\,\},
+\end{split}
+\end{equation}
+where $[x,y]$ denotes the set of integers $z$ with $x\le z\le y$. For an integer $q\ge0$ put $m=2A+qs$ and
+\[
+\BG(h,q)=P_G(h)\cup\{A+js:0\le j\le q\}\cup\bigl(m-P_G(h)\bigr).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $h\ge1$ and $q\ge0$ be integers and $B=\BG(h,q)$. Then $B=m-B$, $|B|=16h+3+q$ and $B+B=[0,2m]$. For $q=12h-2$ the set has $k=28h+1$ elements and range $n=2m=224h^2+56h=(2k^2+10k-12)/7$.
+\end{theorem}
+
+\begin{corollary}\label{cor:every}
+For every integer $k\ge1$ there is a set $B$ of $k$ non-negative integers with $0\in B$, $B=\max B-B$ and $B+B=[0,n]$, where $n\ge(2k^2+10k-404)/7$.
+\end{corollary}
+
+The constant $-404/7$ cannot be improved by members of the family $\BG$ (Remark~\ref{rem:sharp}). A second family $\BF(h,q)$, with stride $8h+5$, has the same properties (Proposition~\ref{prop:F}); it reaches the constant $2/7$ with a smaller linear term. The last result compares the construction with the exact values.
+
+\begin{proposition}\label{prop:exact}
+For $27\le k\le31$ the set $\BG(1,k-19)$ is an extremal restricted $2$-basis: no restricted $2$-basis with $k$ elements has a larger range.
+\end{proposition}
+
+\paragraph{What is proved by hand and what is computed.} The proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:every}, and the statements about the family $\BF$, use no computation. Proposition~\ref{prop:exact} and the comparison in Section~\ref{sec:exact} rest on Kohonen's exhaustive searches \cite{Ko14,Ko15} and the tables of Challis and Robinson \cite{CR10}; we computed the range of the best member of our families for each $k\le83$ and its difference from the published values. As a check not used in the proofs, the programs of the supplementary material build $\BG(h,q)$ and $\BF(h,q)$ from the formulas of this paper for $1\le h\le20$ and $0\le q\le30h$ and compute $B+B$ directly; replay every case of Section~\ref{sec:proof} and Appendix~\ref{app:F} row by row for $1\le h\le40$; check the bases of Corollary~\ref{cor:every} for $k\le2000$ and the claims of Remark~\ref{rem:sharp}; recompute Table~\ref{tab:exact} and the numbers of Section~\ref{sec:exact}; and find, by exhaustive search, the largest range of a symmetric basis with $k$ elements for $k\le 28$, which equals the largest range $r(k)$ of a restricted basis with $k$ elements (Section~\ref{sec:exact}). Theorem~\ref{thm:main}, for all $h\ge1$ and $q\ge0$, and Corollary~\ref{cor:every} are also formalized in Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, in the file \texttt{lean/NT90.lean} of the supplementary material.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For sets $X,Y$ of integers and an integer $x$ we write $X+Y=\{a+b:a\in X,b\in Y\}$, $X-Y=\{a-b:a\in X,b\in Y\}$ and $x-X=\{x-a:a\in X\}$. Throughout, $k$ denotes the number of elements of a basis and $n$ its range; for the sets we construct $n=2m$ with $m=\max B$.
+
+\begin{lemma}\label{lem:refl}
+Let $B$ be a finite set of non-negative integers with $B=m-B$, where $m=\max B$. If $[0,m]\subseteq B+B$, then $B+B=[0,2m]$; in particular $B$ is restricted.
+\end{lemma}
+
+\begin{proof}
+If $x=b+b'$ with $b,b'\in B$, then $2m-x=(m-b)+(m-b')\in B+B$. So $[0,m]\subseteq B+B$ gives $[m,2m]\subseteq B+B$, and $B+B\subseteq[0,2m]$ since $B\subseteq[0,m]$.
+\end{proof}
+
+\paragraph{Stride sets.} Let $s\ge1$ and $A\ge1$ be integers, let $P\subseteq[0,A]$ with $0,A\in P$, and let $q\ge0$. Put $M=\{A+js:0\le j\le q\}$, $m=2A+qs$ and
+\begin{equation}\label{eq:stride}
+B=P\cup M\cup(m-P).
+\end{equation}
+This is the shape of the stride bases described in the introduction: $P$ is the preamble, $s$ the stride, and $B$ is symmetric. Challis and Robinson \cite{CR10} call a preamble \emph{symmetricizable} if the symmetric bases derived from it are restricted for all sufficiently large $k$, and state a criterion for this; Challis \cite[Theorem~9]{Ch14} proves such a criterion. Lemma~\ref{lem:red} below gives sufficient conditions that cover every $q\ge0$.
+
+\begin{lemma}\label{lem:size}
+The set \eqref{eq:stride} satisfies $B=m-B$ and $|B|=2|P|+q-1$.
+\end{lemma}
+
+\begin{proof}
+We have $m-M=\{A+(q-j)s\}=M$ and $m-(m-P)=P$, so $B=m-B$. The three parts lie in $[0,A]$, $[A,m-A]$ and $[m-A,m]$. Hence $P\cap M=\{A\}$ and $M\cap(m-P)=\{m-A\}$. If $q\ge1$, then $m-A>A$, so $P$ and $m-P$ are disjoint and $|B|=2|P|+(q+1)-2$. If $q=0$, then $M=\{A\}$ and $P\cap(m-P)=\{A\}$, so $|B|=2|P|-1$. In both cases $|B|=2|P|+q-1$.
+\end{proof}
+
+For an integer $x\ge0$ write $x=c+\ell s$ with $0\le c\le s-1$; we call $c$ the \emph{column} and $\ell$ the \emph{level} of $x$. If every column contains an element of $P$, let $p_-(c)$ and $p_+(c)$ be the least and the largest element of $P$ in column $c$.
+
+\begin{lemma}\label{lem:red}
+Let $P\subseteq[0,A]$ with $0,A\in P$ meet every column, and assume that the elements of $P$ in each column $c$ are $p_-(c),p_-(c)+s,\dots,p_+(c)$. Assume
+\begin{samepage}
+\begin{itemize}
+\item[(C0)] $[0,A-1]\subseteq P+P$;
+\item[(C1)] for every $y\in[0,A]$ with $y<p_-(y\bmod s)$: $y+A\in P+P$;
+\item[(C2)] for every $t\in[0,A]$ with $t>p_+(t\bmod s)$: $A-t\in P-P$.
+\end{itemize}
+\end{samepage}
+\noindent Then for every $q\ge0$ the set $B$ of \eqref{eq:stride} satisfies $B+B=[0,2m]$.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:refl} and~\ref{lem:size} it suffices to show $[0,m]\subseteq B+B$. Let $x\in[0,m]$. If $x<A$, then $x\in P+P$ by (C0). Otherwise put $y=x-A\in[0,A+qs]$, and let $p_\pm=p_\pm(y\bmod s)$. We distinguish four cases.
+\begin{enumerate}
+\item $y<p_-$. Then $y<p_-\le A$, and $x=y+A\in P+P$ by (C1).
+\item $p_-\le y\le p_+$. Then $y\in P$, because the elements of $P$ in this column are all the integers of the column between $p_-$ and $p_+$; so $x=y+A\in P+M$.
+\item $p_+<y\le p_++qs$. Then $y=p_++js$ with $1\le j\le q$, and $x=p_++(A+js)\in P+M$.
+\item $y>p_++qs$. Put $t=y-qs$. Then $p_+<t\le A$ (as $y\le A+qs$), and $t$ lies in the column of $y$, so (C2) gives $A-t=b-a$ with $a,b\in P$. Hence $x=A+qs+t=m-(A-t)=a+(m-b)\in P+(m-P)$.
+\end{enumerate}
+For $q=0$ the third case is empty.
+\end{proof}
+
+\paragraph{Profile.} In both of our families every column contains exactly one element of $P$, except one column $\cA$, which contains exactly two, $p_-(\cA)$ and $p_-(\cA)+s=A$. Let $\lambda(c)$ be the level of $p_-(c)$; we call the function $\lambda$ on $[0,s-1]$ the \emph{profile} of $P$. In these terms the hypotheses of Lemma~\ref{lem:red} read as follows. Condition (C1) concerns the integers $y=c+\ell s$ with $\ell<\lambda(c)$, the points \emph{strictly below the profile}; such $y$ are smaller than $A$. Condition (C2) concerns the integers $t=c+\ell s\le A$ with $c\ne\cA$ and $\ell>\lambda(c)$, the points \emph{strictly above the profile}; in column $\cA$ the largest element of $P$ is $A$, so (C2) requires nothing there.
+
+\section{The family G}\label{sec:G}
+
+Fix $h\ge1$, $s=8h+1$ and $A=8h^2+16h+1=(h+1)s+7h$. Table~\ref{tab:G} lists the pieces of the preamble $P=P_G(h)$ of \eqref{eq:PG}; we name the elements of the four progressions $\alpha_i,\beta_i,\gamma_i,\delta_i$. The column and level of each element follow from $2h-1+i\le3h-1<s$ and from $i(s\pm1)=is\pm i$; for $\delta_i$ we use $(i+1)(s-1)=is+(8h-i)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lllll}
+\hline
+piece & elements & condition & column & level\\
+\hline
+$V_1$ & $v$ & $0\le v\le2h-1$ & $v$ & $0$\\
+$V_2$ & $v$ & $4h-1\le v\le6h-1$ & $v$ & $0$\\
+$\alpha_i$ & $2h-1+i(s+1)$ & $0\le i\le h$ & $2h-1+i$ & $i$\\
+$\beta_i$ & $4h-1+i(s-1)$ & $0\le i\le h$ & $4h-1-i$ & $i$\\
+$\gamma_i$ & $6h-1+i(s+1)$ & $0\le i\le h$ & $6h-1+i$ & $i$\\
+$\delta_i$ & $(i+1)(s-1)$ & $0\le i\le h$ & $8h-i$ & $i$\\
+$A$ & $(h+1)s+7h$ & & $7h$ & $h+1$\\
+\hline
+\end{tabular}
+\caption{The pieces of $P_G(h)$, with $s=8h+1$.}\label{tab:G}
+\end{table}
+
+\paragraph{Coincidences and size.} Four elements of the progressions lie in other pieces: $\alpha_0=2h-1\in V_1$, $\beta_0=4h-1\in V_2$, $\gamma_0=6h-1\in V_2$, and $\alpha_h=\beta_h=hs+3h-1$. Reading the column entries of Table~\ref{tab:G}, the columns covered are $[0,2h-1]$ by $V_1$, $[2h,3h-1]$ by $\alpha_1,\dots,\alpha_h$, $[3h,4h-2]$ by $\beta_{h-1},\dots,\beta_1$, $[4h-1,6h-1]$ by $V_2$, $[6h,7h-1]$ by $\gamma_1,\dots,\gamma_h$ and $[7h,8h]$ by $\delta_h,\dots,\delta_0$. These are $2h+h+(h-1)+(2h+1)+h+(h+1)=s$ disjoint sets of columns, each element listed once, so every column contains exactly one element of $P\setminus\{A\}$; the element $A$ lies in column $\cA=7h$, one level above $\delta_h=hs+7h$. Hence $|P|=s+1$, $\max P=A$, and $P$ satisfies the structural hypothesis of Lemma~\ref{lem:red}.
+
+\paragraph{The profile.} From the table,
+\begin{equation}\label{eq:profG}
+\lambda(c)=\begin{cases}
+0, & 0\le c\le 2h-1,\\
+c-2h+1, & 2h-1\le c\le 3h-1 \quad(\text{element }\alpha_{c-2h+1}),\\
+4h-1-c, & 3h-1\le c\le 4h-1 \quad(\text{element }\beta_{4h-1-c}),\\
+0, & 4h-1\le c\le 6h-1,\\
+c-6h+1, & 6h-1\le c\le 7h-1 \quad(\text{element }\gamma_{c-6h+1}),\\
+8h-c, & 7h\le c\le 8h \quad(\text{element }\delta_{8h-c}).
+\end{cases}
+\end{equation}
+In the column/level plane the elements $\alpha_i$ and $\gamma_i$ move one column to the right per level and $\beta_i$ and $\delta_i$ one column to the left. We call $\{\alpha_i\}\cup\{\beta_i\}$ the first tent: it rises from column $2h-1$ to its apex $\alpha_h=\beta_h$ at column $3h-1$, level $h$, and falls to column $4h-1$. The second tent $\{\gamma_i\}\cup\{\delta_i\}$ rises from column $6h-1$ to level $h$ at column $7h-1$, has a second element of level $h$ at column $7h$, and falls to column $8h$. Between and outside the tents the profile is $0$, given by the intervals $V_1$ and $V_2$. Figure~\ref{fig:G} shows the case $h=2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=1.0cm,el/.style={fill=black},lo/.style={draw=black!60}]
+\foreach \c in {0,...,16} {\draw[black!12] (\c,0)--(\c,3);}
+\foreach \l in {0,...,3} {\draw[black!12] (0,\l)--(16,\l);}
+\draw[thick] (3,0) -- (4,1) -- (5,2);
+\draw[thick] (7,0) -- (6,1) -- (5,2);
+\draw[thick] (11,0) -- (12,1) -- (13,2);
+\draw[thick] (16,0) -- (15,1) -- (14,2);
+\draw[very thick] (0,-1.0)--(3,-1.0);
+\draw[very thick] (7,-1.0)--(11,-1.0);
+\node[below] at (1.5,-1.0) {\small $V_1$};
+\node[below] at (9,-1.0) {\small $V_2$};
+\draw[lo] (4,0) circle (2.2pt);
+\draw[lo] (5,0) circle (2.2pt);
+\draw[lo] (5,1) circle (2.2pt);
+\draw[lo] (6,0) circle (2.2pt);
+\draw[lo] (12,0) circle (2.2pt);
+\draw[lo] (13,0) circle (2.2pt);
+\draw[lo] (13,1) circle (2.2pt);
+\draw[lo] (14,0) circle (2.2pt);
+\draw[lo] (14,1) circle (2.2pt);
+\draw[lo] (15,0) circle (2.2pt);
+\fill[el] (0,0) circle (2.6pt);
+\fill[el] (1,0) circle (2.6pt);
+\fill[el] (2,0) circle (2.6pt);
+\fill[el] (3,0) circle (2.6pt);
+\fill[el] (7,0) circle (2.6pt);
+\fill[el] (8,0) circle (2.6pt);
+\fill[el] (9,0) circle (2.6pt);
+\fill[el] (10,0) circle (2.6pt);
+\fill[el] (11,0) circle (2.6pt);
+\fill[el] (16,0) circle (2.6pt);
+\fill[el] (4,1) circle (2.6pt);
+\fill[el] (6,1) circle (2.6pt);
+\fill[el] (12,1) circle (2.6pt);
+\fill[el] (15,1) circle (2.6pt);
+\fill[el] (5,2) circle (2.6pt);
+\fill[el] (13,2) circle (2.6pt);
+\fill[el] (14,2) circle (2.6pt);
+\fill[el] (14,3) circle (2.6pt);
+\node[above] at (5,2) {\small $\alpha_2=\beta_2$};
+\node[left] at (13,2) {\small $\gamma_2$};
+\node[right] at (14,2) {\small $\delta_2$};
+\node[right] at (14,3) {\small $A$};
+\node[left] at (4,1) {\small $\alpha_1$};
+\node[right] at (6,1) {\small $\beta_1$};
+\node[left] at (12,1) {\small $\gamma_1$};
+\node[right] at (15,1) {\small $\delta_1$};
+\foreach \c in {0,...,16} {\node[below] at (\c,-0.2) {\scriptsize \c};}
+\foreach \l in {0,...,3} {\node[left] at (-0.4,\l) {\scriptsize \l};}
+\node[left] at (-0.9,1.5) {\small level};
+\node[right] at (16.4,-0.45) {\small column};
+\end{tikzpicture}
+\caption{The preamble $P_G(2)=\{0,1,2,3,7,8,9,10,11,16,21,23,29,32,39,47,48,65\}$, with $s=17$ and $A=65$, in the column/level plane: the element $c+\ell s$ is drawn at $(c,\ell)$. Filled dots are the elements; open circles are the points strictly below the profile, where condition (C1) applies. The two bars are the intervals $V_1$ and $V_2$ at level $0$.}\label{fig:G}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+By Lemma~\ref{lem:size}, $B=m-B$ and $|B|=2(s+1)+q-1=16h+3+q$. By Lemma~\ref{lem:red} it remains to verify (C0), (C1) and (C2) for $P=P_G(h)$; this is done in Lemmas~\ref{lem:G0}, \ref{lem:G1} and~\ref{lem:G2}. Each covering statement below is an identity between integers together with the check that every index satisfies the condition of its piece in Table~\ref{tab:G}. The value of $n$ for $q=12h-2$ is computed in Section~\ref{sec:count}.
+
+\begin{lemma}\label{lem:G0}
+$P_G(h)$ satisfies (C0): $[0,A-1]\subseteq P+P$.
+\end{lemma}
+
+\begin{proof}
+Since $A-1=(h+1)s+7h-1$, we must write every $\ell s+c$ with $0\le c\le8h$ as a sum of two elements of $P$, for levels $0\le\ell\le h$, and for $\ell=h+1$ with $0\le c\le7h-1$.
+
+\emph{Level $0$.} $V_1+V_1=[0,4h-2]$, $V_1+V_2=[4h-1,8h-2]$ and $V_2+V_2=[8h-2,12h-2]\supseteq[8h-2,8h]$.
+
+\emph{Levels $1\le\ell\le h+1$.} Table~\ref{tab:G0} lists the sums used; only columns $c$ in $[0,8h]$ (in $[0,7h-1]$ for $\ell=h+1$) are needed, and a case whose column range is empty contributes nothing.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\hline
+case & levels & column $c$ of the target $\ell s+c$ & sum, and range of the parameter\\
+\hline
+(a) & $1\le\ell\le h+1$ & $0\le c\le 2h-1-\ell$ & $\delta_{\ell-1}+v$, $v=c+\ell\in V_1$\\
+(b) & $3\le\ell\le h+1$ & $c=2h-1-\ell+2i$ & $\alpha_i+\delta_{\ell-1-i}$, $1\le i\le\ell-2$\\
+ & & $c=2h-4+\ell-2i$ & $\beta_i+\gamma_{\ell-1-i}$, $1\le i\le\ell-2$\\
+(c) & $1\le\ell\le h+1$ & $2h-4+\ell\le c\le 4h-4+\ell$ & $\gamma_{\ell-1}+v$, $v=c+2h+3-\ell\in V_2$\\
+(d) & $1\le\ell\le h+1$ & $4h-1-\ell\le c\le 6h-1-\ell$ & $\delta_{\ell-1}+v$, $v=c+\ell\in V_2$\\
+(e) & $2\le\ell\le h+1$ & $c=6h-2-\ell+2i$ & $\alpha_i+\beta_{\ell-i}$, $1\le i\le\ell-1$\\
+ & & $c=6h-1-\ell+2i$ & $\gamma_i+\delta_{\ell-1-i}$, $1\le i\le\ell-1$\\
+(f) & $1\le\ell\le h$ & $6h-2+\ell\le c\le\min(8h,8h-2+\ell)$ & $\alpha_\ell+v$, $v=c-2h+1-\ell\in V_2$\\
+(g) & $\ell=1$ & $c=8h$ & $\delta_1+1$\\
+(h) & $\ell=h+1$ & $c=7h-1$ & $\delta_h+\delta_0$\\
+\hline
+\end{tabular}
+\caption{Sums covering level $\ell\ge1$ of $[0,A-1]$ for $P_G(h)$.}\label{tab:G0}
+\end{table}
+
+\emph{Identities.} (a), (d): $\delta_{\ell-1}+c+\ell=\ell(s-1)+c+\ell=\ell s+c$. (b): $\alpha_i+\delta_{\ell-1-i}=2h-1+i(s+1)+(\ell-i)(s-1)=\ell s+2h-1-\ell+2i$, and $\beta_i+\gamma_{\ell-1-i}=10h-2+(\ell-1)s+\ell-1-2i=\ell s+2h-4+\ell-2i$, using $10h-3=s+2h-4$. (c): $\gamma_{\ell-1}+v=6h-1+(\ell-1)(s+1)+c+2h+3-\ell=(\ell-1)s+8h+1+c=\ell s+c$. (e): $\alpha_i+\beta_{\ell-i}=6h-2+\ell s+2i-\ell$ and $\gamma_i+\delta_{\ell-1-i}=6h-1+i(s+1)+(\ell-i)(s-1)=\ell s+6h-1-\ell+2i$. (f): $\alpha_\ell+v=2h-1+\ell(s+1)+c-2h+1-\ell=\ell s+c$. (g): $\delta_1+1=2s-1=s+8h$, and $1\in V_1$ as $h\ge1$. (h): $\delta_h+\delta_0=(h+1)(s-1)+8h=(h+1)s+7h-1$.
+
+\emph{Ranges.} In (a) and (d), $v=c+\ell$ runs over $[\ell,2h-1]\subseteq V_1$ and $[4h-1,6h-1]=V_2$; in (c), $v$ runs from $4h-1$ to $6h-1$; in (f), from $4h-1$ to at most $6h-1$. All indices lie in $[0,h]$: in (b) $i$ and $\ell-1-i$ lie in $[1,\ell-2]\subseteq[1,h-1]$, in (e) $i,\ell-i\in[1,\ell-1]\subseteq[1,h]$ and $\ell-1-i\in[0,h-1]$, in (a), (c), (d) the index is $\ell-1\le h$, and in (f) it is $\ell\le h$.
+
+\emph{Union.} In (b) the two parities give $c\in[2h+1-\ell,2h+\ell-5]$ and $c\in[2h-\ell,2h+\ell-6]$, so together $[2h-\ell,2h+\ell-5]$; likewise (e) covers $[6h-\ell,6h+\ell-3]$. In increasing order the column ranges are
+\begin{gather*}
+[0,2h-1-\ell],\quad [2h-\ell,2h+\ell-5],\quad [2h-4+\ell,4h-4+\ell],\\
+[4h-1-\ell,6h-1-\ell],\quad [6h-\ell,6h-3+\ell],\quad [6h-2+\ell,\dots].
+\end{gather*}
+Each starts at most one after the end of the previous one: (b) starts right after (a) and (c) right after (b); when (b) is empty ($\ell\le2$), (c) starts at $2h-4+\ell\le2h-\ell$; (c) ends at $4h-4+\ell\ge4h-2-\ell$ since $\ell\ge1$; (e) starts right after (d) and (f) right after (e); when (e) is empty ($\ell=1$), (f) starts at $6h-1$, right after (d). The first range starts at $0$; it is empty only for $h=1$, $\ell=2$, and then (c) starts at $0$. For $1\le\ell\le h$, (f) reaches $8h$ when $\ell\ge2$, and for $\ell=1$ it reaches $8h-1$ and (g) adds $8h$. For $\ell=h+1$ there is no (f); (a) to (e) cover $[0,7h-2]$ and (h) adds $7h-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:G1}
+$P_G(h)$ satisfies (C1).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:profG} the points $y=c+\ell s$ strictly below the profile, $0\le\ell<\lambda(c)$, form two regions. Under the first tent, write $c=3h-1+u$ with $|u|\le h-1$; then $\lambda(c)=h-|u|$, so the region is
+\[
+T_1:\quad c=3h-1+u,\quad |u|\le h-1,\quad 0\le\ell\le h-1-|u|,
+\]
+and $y+A=(\ell+h+1)s+10h-1+u=(\ell+h+2)s+2h-2+u$. Under the second tent, write $c=7h-1+u$ with $1-h\le u\le h$; then $\lambda(c)=h+u$ for $u\le0$ and $\lambda(c)=h+1-u$ for $u\ge1$, so the region is
+\[
+T_2:\quad c=7h-1+u,\quad 1-h\le u\le h,\quad 0\le\ell\le h-1+u\ (u\le0),\quad 0\le\ell\le h-u\ (u\ge1),
+\]
+and $y+A=(\ell+h+2)s+6h-2+u$, since $14h-1=s+6h-2$. The columns $2h-1$, $4h-1$, $6h-1$, $8h$ and the intervals $V_1,V_2$ have profile $0$ and contribute no point. We use the identities
+\begin{align*}
+\alpha_i+\delta_j&=(i+j+1)s+2h-2+i-j, & \beta_i+\gamma_j&=(i+j+1)s+2h-3-i+j,\\
+\alpha_i+\beta_j&=(i+j)s+6h-2+i-j, & \gamma_i+\delta_j&=(i+j+1)s+6h-2+i-j,
+\end{align*}
+which follow from Table~\ref{tab:G} (for $\beta_i+\gamma_j$ use $10h-2=s+2h-3$), and $\delta_i+\delta_j=(i+j+2)(s-1)$. Table~\ref{tab:G1} gives the representation of $y+A$ for each point; the parity of $\ell+h+u$ makes the indices integers. It remains to check that the indices lie in $[0,h]$. They are non-negative because $\ell+h+1\ge|u|+1$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llll}
+\hline
+region & points & sum & indices\\
+\hline
+$T_1$ & $\ell+h+u$ odd & $\alpha_i+\delta_j$ & $i=\frac{\ell+h+1+u}2$, $j=\frac{\ell+h+1-u}2$\\
+$T_1$ & $\ell+h+u$ even & $\beta_i+\gamma_j$ & $i=\frac{\ell+h-u}2$, $j=\frac{\ell+h+2+u}2$\\
+$T_2$ & $u\ge1$, $\ell=h-u$ & $\delta_h+\delta_{h+1-u}$ & \\
+$T_2$ & other points, $\ell+h+u$ even & $\alpha_i+\beta_j$ & $i=\frac{\ell+h+2+u}2$, $j=\frac{\ell+h+2-u}2$\\
+$T_2$ & $\ell+h+u$ odd & $\gamma_i+\delta_j$ & $i=\frac{\ell+h+1+u}2$, $j=\frac{\ell+h+1-u}2$\\
+\hline
+\end{tabular}
+\caption{Sums for condition (C1), family $G$.}\label{tab:G1}
+\end{table}
+
+\emph{$T_1$, $\ell+h+u$ odd.} Here $i\le h$ iff $\ell\le h-1-u$ and $j\le h$ iff $\ell\le h-1+u$; both hold as $\ell\le h-1-|u|$.
+
+\emph{$T_1$, $\ell+h+u$ even.} Here $i\le h$ iff $\ell\le h+u$ and $j\le h$ iff $\ell\le h-2-u$. If $u\ge0$, then $\ell\le h-1-u$, and $\ell=h-1-u$ would make $\ell+h+u=2h-1$ odd; so $\ell\le h-2-u\le h+u$. If $u<0$, then $\ell\le h-1+u$, which is at most $h-2-u$ and at most $h+u$.
+
+\emph{$T_2$, $u\ge1$, $\ell=h-u$} (the points just below the falling side $\delta$). Here $\delta_h+\delta_{h+1-u}=(2h+3-u)(s-1)=(2h+2-u)s+s-(2h+3-u)=(\ell+h+2)s+6h-2+u$, and $h+1-u\in[1,h]$.
+
+\emph{$T_2$, other points, $\ell+h+u$ even.} Here $i\le h$ iff $\ell\le h-2-u$ and $j\le h$ iff $\ell\le h-2+u$. If $u\le0$, then $\ell\le h-1+u$, and $\ell=h-1+u$ would make $\ell+h+u$ odd; so $\ell\le h-2+u\le h-2-u$. If $u\ge1$, then $\ell\le h-1-u$ (the point $\ell=h-u$ is excluded), and $\ell=h-1-u$ would make $\ell+h+u$ odd; so $\ell\le h-2-u\le h-2+u$.
+
+\emph{$T_2$, $\ell+h+u$ odd.} Here $i\le h$ iff $\ell\le h-1-u$ and $j\le h$ iff $\ell\le h-1+u$. If $u\le0$, both follow from $\ell\le h-1+u$. If $u\ge1$, then $\ell\le h-u$, and $\ell=h-u$ would make $\ell+h+u$ even; so $\ell\le h-1-u\le h-1+u$.
+\end{proof}
+
+\begin{lemma}\label{lem:G2}
+$P_G(h)$ satisfies (C2).
+\end{lemma}
+
+\begin{proof}
+Let $t=c+\ell s\le A$ with $c\ne7h$ and $\ell>\lambda(c)$. Write $A-t=gs+e$ with $0\le e\le 8h$.
+
+\emph{The required pairs $(g,e)$.} If $c\le7h-1$, then $A-t=(h+1-\ell)s+(7h-c)$, so $e=7h-c\in[1,7h]$ and $g=h+1-\ell$; from $\ell\ge\lambda(c)+1$ and $\ell\ge1$ we get $0\le g\le\min(h,h-\lambda(c))$. If $c\ge7h+1$, then $t\le A$ forces $\ell\le h$, and $A-t=(h-\ell)s+(15h+1-c)$, so $e\in[7h+1,8h]$ and $g=h-\ell\le h-1-\lambda(c)=8h-e$. Reading $\lambda$ from \eqref{eq:profG}, for $g\ge1$ this gives:
+\begin{itemize}
+\item $e\in[1,h]$ ($c\in[6h,7h-1]$): $\lambda(c)=h+1-e$, so $g\le e-1$;
+\item $e\in[h+1,3h+1]$ and $e\in[5h+1,7h]$ ($\lambda(c)=0$): $g\le h$;
+\item $e\in[3h+1,5h+1]$ ($c\in[2h-1,4h-1]$): $\lambda(c)=h-|4h+1-e|$, so $g\le|e-4h-1|$;
+\item $e\in[7h+1,8h]$: $g\le8h-e$.
+\end{itemize}
+Hence for $g\ge1$ the required $e$ lie in $[g+1,4h+1-g]\cup[4h+1+g,8h-g]$, which is contained in $[g,4h+1-g]\cup[4h+g,8h-g]$; for $g=0$ any $e\in[0,8h]$ may occur.
+
+\emph{Coverage.} We show that $gs+e\in P-P$ for $g=0$ and every $e\in[0,8h]$, and for $1\le g\le h$ and every $e\in[g,4h+1-g]\cup[4h+g,8h-g]$.
+
+For $g=0$: $e\in[0,2h-1]$ is $v-0$ with $v\in V_1$; $e\in[2h,6h-1]$ is $v'-v$ with $v'=\max(4h-1,e)\in V_2$ and $v=v'-e\in[0,2h-1]=V_1$; $e=6h$ is $\beta_1-\gamma_0=(12h-1)-(6h-1)$; and $e\in[6h+1,8h]$ is $\delta_0-v$ with $v=8h-e\in V_1$.
+
+For $1\le g\le h$ the differences
+\begin{align*}
+\alpha_g-v&=gs+2h-1+g-v,\ v\in V_1: & e&\in[g,2h-1+g],\\
+\delta_g-v&=gs+8h-g-v,\ v\in V_2: & e&\in[2h+1-g,4h+1-g],\\
+\gamma_g-v&=gs+6h-1+g-v,\ v\in V_1: & e&\in[4h+g,6h-1+g],\\
+\delta_g-v&=gs+8h-g-v,\ v\in V_1: & e&\in[6h+1-g,8h-g]
+\end{align*}
+cover $[g,4h+1-g]$ (the first two ranges overlap or abut since $g\ge1$, and $4h+1-g\ge2h-1+g$ since $g\le h$) and $[4h+g,8h-g]$ (the last two ranges overlap or abut since $g\ge1$, and $8h-g\ge6h-1+g$ since $g\le h$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:G0}--\ref{lem:G2}, $P_G(h)$ satisfies (C0)--(C2), and by Section~\ref{sec:G} it meets every column with the required structure. Lemma~\ref{lem:red} gives $B+B=[0,2m]$ for every $q\ge0$, and Lemma~\ref{lem:size} gives $B=m-B$ and $|B|=16h+3+q$. For $q=12h-2$ the value of $n$ is computed in \eqref{eq:main} below.
+\end{proof}
+
+\section{Counts and the proof of Corollary~\ref{cor:every}}\label{sec:count}
+
+For $B=\BG(h,q)$ Theorem~\ref{thm:main} gives $k=|B|=2s+q+1$ and $n=2m=4A+2sq$. Since $8A=s^2+14s-7$, eliminating $q=k-2s-1$ gives
+\begin{equation}\label{eq:nG}
+n=-\tfrac72s^2+2sk+5s-\tfrac72=\frac{(2k+5)^2}{14}-\frac72-\frac72\,(s-s^*)^2,\qquad s^*=\frac{2k+5}7 .
+\end{equation}
+Since $(2k+5)^2/14-7/2=(2/7)k^2+(10/7)k-12/7$, the range is largest when $s=s^*$. This happens for $q=12h-2$, where
+\begin{equation}\label{eq:main}
+k=28h+1,\qquad n=4(8h^2+16h+1)+2(8h+1)(12h-2)=224h^2+56h=\frac{2k^2+10k-12}7 .
+\end{equation}
+We call $\BG(h,12h-2)$ the \emph{main member} of the family with parameter $h$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:every}]
+Write $\theta(k)=(2k^2+10k-404)/7$. We distinguish four ranges of $k$.
+
+\emph{$1\le k\le15$.} The interval $B=[0,k-1]$ is symmetric with $B+B=[0,2k-2]$, and $7(2k-2)-(2k^2+10k-404)=-2(k-15)(k+13)\ge0$.
+
+\emph{$16\le k\le18$.} Let $P_6=\{0,1,3,4,5,8,14\}$, with stride $6$ and top $14$. Its elements lie in distinct columns modulo $6$, except $8$ and $14=8+6$. Condition (C0): $[0,13]\subseteq P_6+P_6$, since $2=1+1$, $6=1+5$, $7=3+4$, $9=4+5$, $10=5+5$, $11=3+8$, $12=4+8$, $13=5+8$, and the other integers in $[0,13]$ lie in $P_6=P_6+0$. Condition (C1): the only $y\in[0,14]$ strictly below the least element of its column is $y=2$, and $2+14=8+8$. Condition (C2): the $t\in[0,14]$ strictly above the largest element of their column are $6,12,7,13,9,10,11$, and $14-t$ equals $8-0$, $3-1$, $8-1$, $1-0$, $5-0$, $4-0$, $3-0$ respectively. By Lemma~\ref{lem:red} the set $P_6\cup\{14+6j:0\le j\le q\}\cup(28+6q-P_6)$ is symmetric with sumset $[0,56+12q]$ and has $13+q$ elements. For $q=3,4,5$ this gives the three bases
+\begin{align*}
+k=16:&\quad \{0,1,3,4,5,8,14,20,26,32,38,41,42,43,45,46\}, & n&=92,\\
+k=17:&\quad \{0,1,3,4,5,8,14,20,26,32,38,44,47,48,49,51,52\}, & n&=104,\\
+k=18:&\quad \{0,1,3,4,5,8,14,20,26,32,38,44,50,53,54,55,57,58\}, & n&=116,
+\end{align*}
+which are extremal bases listed by Mossige \cite[Table~4]{Mo81} and by Kohonen \cite[Table~2]{Ko14}. Here $n\ge92>\theta(18)=424/7$, and $\theta$ is increasing.
+
+\emph{$19\le k\le43$.} Take $\BG(1,k-19)$: here $s=9$, $A=25$, and $n=100+18(k-19)=18k-242$; and $7(18k-242)-(2k^2+10k-404)=-2(k-15)(k-43)\ge0$.
+
+\emph{$k\ge25$.} Let $s^*=(2k+5)/7$ and $h=\lceil(s^*-5)/8\rceil$, so that $s=8h+1$ satisfies $s^*-4\le s<s^*+4$. Since $s^*\ge55/7>5$, $h\ge1$. Since $s<(2k+33)/7$, we get $2s+1<(4k+73)/7\le k$, as $k\ge25$; so $q=k-2s-1\ge0$. The set $\BG(h,q)$ has $k$ elements, and by \eqref{eq:nG}, $n\ge(2/7)k^2+(10/7)k-12/7-(7/2)\cdot16=\theta(k)$.
+\end{proof}
+
+\begin{remark}[Sharpness of the constant for this construction]\label{rem:sharp}
+Let $k\equiv15\pmod{28}$. Then $s^*=(2k+5)/7\equiv5\pmod 8$, so every $s\equiv1\pmod8$ has $|s-s^*|\ge4$, and by \eqref{eq:nG} every member of $\BG$ with $k$ elements has $n\le\theta(k)$, with equality for $s=s^*\pm4$ when $q\ge0$ (for $k=43$: $\BG(1,24)$ and $\BG(2,8)$, with $n=532$). By \eqref{eq:nF} the family $\BF$ of Section~\ref{sec:F} has $n\le(2/7)k^2+(6/7)k-6/7<\theta(k)$ for $k\ge100$. So for $k\equiv15\pmod{28}$, $k\ge100$, no member of $\BG$ or $\BF$ with $k$ elements exceeds $\theta(k)$: the constant $-404/7$ is best possible for these two families.
+\end{remark}
+
+\section{The family F}\label{sec:F}
+
+Let $h\ge1$, $s=8h+5$ and $A=8h^2+20h+9=(h+1)s+7h+4=(s^2+10s-3)/8$. Let $P_F(h)$ be the union of $V_1=[0,2h+1]$, $V_2=[4h+2,6h+4]$, the elements
+\begin{align*}
+\alpha_i&=2h+1+i(s+1), & \beta_i&=4h+2+i(s-1),\\
+\gamma_i&=6h+4+i(s+1), & \delta_i&=(i+1)(s-1)\qquad(0\le i\le h),
+\end{align*}
+and $A$. For $q\ge0$ let $\BF(h,q)=P_F(h)\cup\{A+js:0\le j\le q\}\cup(2A+qs-P_F(h))$.
+
+\begin{proposition}[Family $F$]\label{prop:F}
+For all integers $h\ge1$ and $q\ge0$ the set $\BF(h,q)$ is symmetric, has $16h+11+q$ elements, and $\BF(h,q)+\BF(h,q)=[0,2(2A+qs)]$.
+\end{proposition}
+
+The proof, given in Appendix~\ref{app:F}, has the structure of Section~\ref{sec:proof}. The differences from $G$ are these: the stride is $8h+5$ instead of $8h+1$; each interval has two more elements; the first tent has a flat top (columns $3h+1$ and $3h+2$ at level $h$, $\alpha_h\ne\beta_h$) and the second tent a sharp apex ($\gamma_h=\delta_h$ in column $7h+4$, below $A$); and in (C1) no sum $\delta_i+\delta_j$ is needed. With $k=2s+q+1$,
+\begin{equation}\label{eq:nF}
+n=-\tfrac72s^2+2sk+3s-\tfrac32=\frac{(2k+3)^2}{14}-\frac32-\frac72\Bigl(s-\frac{2k+3}7\Bigr)^2 ,
+\end{equation}
+and the main member $q=12h+5$ has $k=28h+16$ and $n=224h^2+280h+86=(2k^2+6k-6)/7$. Thus $F$ reaches the constant $2/7$, but with linear term $6k/7$ instead of $10k/7$. Family $F$ is not used for Corollary~\ref{cor:every}; for $39\le k\le47$ its members attain the best value of the two families (at $k=39$ together with $\BG(1,20)$ and at $k=47$ together with $\BG(2,12)$; Table~\ref{tab:exact}).
+
+\section{Comparison with the exact values and the upper bounds}\label{sec:exact}
+
+Let $r(k)$ denote the largest range of a restricted $2$-basis with $k$ elements (A006638 \cite{OEIS}). For $k\le48$ the value $r(k)$ is known and is attained by a symmetric basis \cite{Ko14,Ko15}, so it is also the largest range of a symmetric basis with $k$ elements. Riddell and Chan \cite{RC78}, who list all extremal bases for $n_2(k)$ with $k\le14$, asked whether an extremal basis that is restricted is necessarily symmetric; in their list every restricted one is.
+
+\begin{proof}[Proof of Proposition~\ref{prop:exact}]
+Kohonen's exhaustive search \cite[Table~3]{Ko14} gives $r(k)=244,262,280,298,316$ for $k=27,\dots,31$ (his lengths $26,\dots,30$, which do not count the element $0$). By Theorem~\ref{thm:main}, $\BG(1,k-19)$ is restricted with range $18k-242$, which takes the same five values. Moreover $P_G(1)=\{0,1,3,4,5,8,11,15,16,25\}$, and for each of these $k$ the set $\BG(1,k-19)$ is the symmetric basis of stride $9$ that Kohonen lists (with the progression abbreviated), element for element; these five sets are the stride-$9$ extremal symmetric bases of \cite[Table~4]{Mo81}.
+\end{proof}
+
+Table~\ref{tab:exact} compares $r(k)$ for $19\le k\le48$ with the largest range of a member of $\BG$ or $\BF$ with $k$ elements; neither family has members with fewer than $19$ elements. The values of $r(k)$ are those of \cite{Ko14,Ko15,OEIS}; the column ``fam.'' of each block was computed from \eqref{eq:nG} and \eqref{eq:nF}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrl@{\qquad}rrrl@{\qquad}rrrl}
+\hline
+$k$ & $r(k)$ & fam. & member & $k$ & $r(k)$ & fam. & member & $k$ & $r(k)$ & fam. & member\\
+\hline
+19 & 128 & 100 & $G(1,0)$ & 29 & 280 & 280 & $G(1,10)$ & 39 & 492 & 460 & $G(1,20)$\\
+20 & 140 & 118 & $G(1,1)$ & 30 & 298 & 298 & $G(1,11)$ & 40 & 514 & 486 & $F(1,13)$\\
+21 & 152 & 136 & $G(1,2)$ & 31 & 316 & 316 & $G(1,12)$ & 41 & 536 & 512 & $F(1,14)$\\
+22 & 164 & 154 & $G(1,3)$ & 32 & 338 & 334 & $G(1,13)$ & 42 & 562 & 538 & $F(1,15)$\\
+23 & 180 & 172 & $G(1,4)$ & 33 & 360 & 352 & $G(1,14)$ & 43 & 588 & 564 & $F(1,16)$\\
+24 & 196 & 190 & $G(1,5)$ & 34 & 382 & 370 & $G(1,15)$ & 44 & 614 & 590 & $F(1,17)$\\
+25 & 212 & 208 & $G(1,6)$ & 35 & 404 & 388 & $G(1,16)$ & 45 & 644 & 616 & $F(1,18)$\\
+26 & 228 & 226 & $G(1,7)$ & 36 & 426 & 406 & $G(1,17)$ & 46 & 674 & 642 & $F(1,19)$\\
+27 & 244 & 244 & $G(1,8)$ & 37 & 448 & 424 & $G(1,18)$ & 47 & 704 & 668 & $F(1,20)$\\
+28 & 262 & 262 & $G(1,9)$ & 38 & 470 & 442 & $G(1,19)$ & 48 & 734 & 702 & $G(2,13)$\\
+\hline
+\end{tabular}
+\caption{The largest range $r(k)$ of a restricted $2$-basis with $k$ elements, the largest range of a member of $\BG$ or $\BF$ with $k$ elements (column ``fam.''), and a member attaining it; $G(h,q)$ stands for $\BG(h,q)$ and $F(h,q)$ for $\BF(h,q)$.}\label{tab:exact}
+\end{table}
+
+The families are extremal exactly for $27\le k\le31$ in this range. The difference $r(k)-n$ between $r(k)$ and the family value $n$ is $28,22,\dots,4,2$ for $k=19,\dots,26$ (it decreases by $6$ up to $k=22$ and then by $2$), $0$ for $k=27,\dots,31$, $4,8,\dots,32$ for $k=32,\dots,39$ and between $24$ and $36$ for $40\le k\le48$. At $k=32$ the extremal bases have stride $11$ and preamble top $35$, while the top $(s^2+14s-7)/8$ of our preambles would be $33.5$ at $s=11$.
+
+The extremal bases for $15\le k\le31$ have the same shape as our sets. By \cite[Table~4]{Mo81} and \cite[Tables~2 and~3]{Ko14}, they include stride bases with stride $6$ and preamble $\{0,1,3,4,5,8,14\}$ for $15\le k\le22$, with stride $8$ and preamble $\{0,1,3,4,6,10,13,15,21\}$ for $22\le k\le27$, and with stride $9$, which is $\BG(1,k-19)$, for $27\le k\le31$. Their tops $14$, $21$, $25$ equal $\lfloor(s^2+14s-7)/8\rfloor$ for $s=6,8,9$, so on these ranges $r(k)$ equals the count $-\frac72s^2+2sk+5s-\frac72$ of \eqref{eq:nG}, minus $\frac12$ for $s=6$ and $s=8$. The preambles for $s=6$ and $s=8$ have one and three columns above level $0$, too few to form two tents.
+
+For larger $k$ the published stride bases of Challis and Robinson \cite[Table~3]{CR10}, found by computer search for strides up to $26$, have range $2(k-1)s+4a_s-4s^2$ with preamble top $a_s$; Table~\ref{tab:CR} lists them, and the rows with $15\le s\le26$ are those used for $49\le k\le83$. For $32\le k\le42$ they are the extremal bases \cite{Ko14}, and their values agree with $r(k)$ up to $k=48$. For every $k$ with $32\le k\le83$ the best of these exceeds the best member of $\BG$ or $\BF$ by between $4$ and $68$. For the ten strides $11\le s\le26$ in their table, the preamble top exceeds the value $(s^2+14s-7)/8$ of our preambles by between $0$ (at $s=13$) and $6.875$ (at $s=22$), and $(n-\frac27k^2)/k$ lies between $1.36$ and $1.78$ for these bases, against $10/7=1.43$ for our main members. Challis \cite[Section~10]{Ch14} asks whether a class of preambles given by a formula in a parameter can be used to derive an improved lower bound for the general problem; the preambles of Theorem~\ref{thm:main} are such a class, and they give the constant $2/7$ of Mrose's bound.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrll}
+\hline
+$s$ & $a_s$ & $k$ & range $n$\\
+\hline
+11 & 35 & $31\le k\le41$ & $22(k-1)-344$\\
+13 & 43 & $41\le k\le44$ & $26(k-1)-504$\\
+15 & 56 & $44\le k\le53$ & $30(k-1)-676$\\
+16 & 61 & $53\le k\le57$ & $32(k-1)-780$\\
+17 & 66 & $57\le k\le59$ & $34(k-1)-892$\\
+19 & 80 & $59\le k\le63$ & $38(k-1)-1124$\\
+20 & 88 & $63\le k\le68$ & $40(k-1)-1248$\\
+22 & 105 & $68\le k\le81$ & $44(k-1)-1516$\\
+24 & 117 & $81\le k\le83$ & $48(k-1)-1836$\\
+26 & 135 & $k\ge83$ & $52(k-1)-2164$\\
+\hline
+\end{tabular}
+\caption{The symmetric stride bases of \cite[Table~3]{CR10}: stride $s$, preamble top $a_s$, the values of $k$ given there (shifted by one, since \cite{CR10} does not count the element $0$; the range for $s=26$ is left open there), and the range.}\label{tab:CR}
+\end{table}
+
+\paragraph{Upper bounds.} For restricted bases Yu \cite[Theorem~1.2]{Yu09} proves $n\le((7+\sqrt5)/22+o(1))k^2$, with $(7+\sqrt5)/22=0.41982\ldots$; it is used as $R_\infty\ge11/(7+\sqrt5)$ in the proof of \cite[Theorem~1]{RK21}. Earlier bounds of this form for restricted bases have the constants $0.4654$ of Rohrbach \cite[Satz~7]{Ro37}, $0.43356$ of Riddell and $0.42435$ of Moser, Pounder and Riddell \cite{MPR69}, as listed in \cite[p.~12]{Yu09}. Symmetric bases with $n(B)\ge\max B$ are restricted, so these bounds hold for them. Unrefereed items of December 2026 claim $\limsup n/k^2\le0.4109$ for restricted bases \cite{Er26}, $n<0.403\,k^2$ for restricted, in particular symmetric, bases with $k\ge10^5$ \cite{SC26}, and $n<0.398\,k^2$ for restricted bases with $k\ge2.5\cdot10^7$ \cite{TM26}.
+
+\section{The array reading}\label{sec:arrays}
+
+Place $N=k$ sensors at the positions $B=\BG(h,12h-2)$, $N=28h+1$. The aperture is $m=\max B=(N^2+5N-6)/7$, the sum co-array $B+B=[0,2m]$ is contiguous, with $H=2m+1=(2N^2+10N-5)/7$ elements, and since $B=m-B$ the difference co-array $B-B=(B+B)-m=[-m,m]$ is contiguous as well. The redundancy $R=N(N+1)/(2H)=7N(N+1)/(2(2N^2+10N-5))$ is below $7/4$ and tends to $7/4$; by Corollary~\ref{cor:every}, for every $N$ there is a symmetric array with contiguous sum co-array and $H\ge(2N^2+10N-397)/7$. The value $23/12=1.917$ of the arrays built from Kl{\o}ve's bases \cite[Proposition~2]{RK21} is thus replaced by $7/4$, the value of the Kl{\o}ve--Mossige array, whose sum co-array is not contiguous \cite{RK21}; $7/4$ is $1.2$ percent above the value $147/85=1.729$ that corresponds to Kohonen's constant for general arrays \cite[Theorem~1]{RK21}. In the form of \cite[Theorem~1]{RK21}, the restricted minimum-redundancy array satisfies $1.190<R_\infty\le1.75$. By Proposition~\ref{prop:exact}, for $27\le N\le31$ the array $\BG(1,N-19)$ is a restricted minimum-redundancy array. Finally, since $B-B=[-m,m]$, the set $B$ is a difference basis for $[0,m]$, that is, the marks of a complete ruler of length $m=(N^2+5N-6)/7$, about $N^2/7$.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item What is $\lim n_s(k)/k^2$, where $n_s(k)$ is the largest range of a symmetric $2$-basis with $k$ elements, if the limit exists? Corollary~\ref{cor:every} gives $\liminf\ge2/7$; the published upper bound is $\limsup\le(7+\sqrt5)/22$ of Yu \cite[Theorem~1.2]{Yu09}, and the unrefereed items \cite{SC26} and \cite{TM26} claim $\limsup\le0.403$ and $\limsup\le0.398$. The same question for restricted bases has the lower bound $2/7$ and the upper bound $(7+\sqrt5)/22$ of Yu \cite[Theorem~1.2]{Yu09}; the unrefereed items \cite{DL26}, \cite{Er26}, \cite{SC26} and \cite{TM26} claim $\liminf\ge\pi/8$, $\limsup\le0.4109$, $\limsup\le0.403$ and $\limsup\le0.398$, respectively.
+\item Kohonen's improvement of Mrose's construction \cite{Ko17} gives $85/294>2/7$ for general $2$-bases. Does it have a symmetric or restricted form, giving $\liminf n_s(k)/k^2>2/7$?
+\item Is there an explicit family of preambles of stride $s$ whose top exceeds $(s^2+14s-7)/8$ by at least $\varepsilon s$ for a fixed $\varepsilon>0$? For $s\le26$ the computer-found preambles of \cite{CR10} exceed it by up to $6.875$. Such a family would match the linear term of the published stride bases.
+\end{enumerate}
+
+\appendix
+
+\section{Proof for the family F}\label{app:F}
+
+Let $h\ge1$, $s=8h+5$, $A=(h+1)s+7h+4$, and let $P=P_F(h)$ be as in Section~\ref{sec:F}. Table~\ref{tab:F} lists the pieces.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lllll}
+\hline
+piece & elements & condition & column & level\\
+\hline
+$V_1$ & $v$ & $0\le v\le2h+1$ & $v$ & $0$\\
+$V_2$ & $v$ & $4h+2\le v\le6h+4$ & $v$ & $0$\\
+$\alpha_i$ & $2h+1+i(s+1)$ & $0\le i\le h$ & $2h+1+i$ & $i$\\
+$\beta_i$ & $4h+2+i(s-1)$ & $0\le i\le h$ & $4h+2-i$ & $i$\\
+$\gamma_i$ & $6h+4+i(s+1)$ & $0\le i\le h$ & $6h+4+i$ & $i$\\
+$\delta_i$ & $(i+1)(s-1)$ & $0\le i\le h$ & $8h+4-i$ & $i$\\
+$A$ & $(h+1)s+7h+4$ & & $7h+4$ & $h+1$\\
+\hline
+\end{tabular}
+\caption{The pieces of $P_F(h)$, with $s=8h+5$.}\label{tab:F}
+\end{table}
+
+\paragraph{Structure.} The coincidences are $\alpha_0\in V_1$, $\beta_0,\gamma_0\in V_2$ and $\gamma_h=\delta_h=hs+7h+4$. The columns are covered by $V_1$ ($[0,2h+1]$), $\alpha_1,\dots,\alpha_h$ ($[2h+2,3h+1]$), $\beta_h,\dots,\beta_1$ ($[3h+2,4h+1]$), $V_2$ ($[4h+2,6h+4]$), $\gamma_1,\dots,\gamma_h$ ($[6h+5,7h+4]$) and $\delta_{h-1},\dots,\delta_0$ ($[7h+5,8h+4]$): $(2h+2)+h+h+(2h+3)+h+h=s$ columns, one element each, and $A$ lies in column $\cA=7h+4$ one level above $\gamma_h$. So $|P|=s+1$, and Lemma~\ref{lem:size} gives $|\BF(h,q)|=16h+11+q$. The profile is
+\[
+\lambda(c)=0\ \text{on}\ [0,2h+1],\quad c-2h-1\ \text{on}\ [2h+1,3h+1],\quad 4h+2-c\ \text{on}\ [3h+2,4h+2],
+\]
+\[
+0\ \text{on}\ [4h+2,6h+4],\quad c-6h-4\ \text{on}\ [6h+4,7h+4],\quad 8h+4-c\ \text{on}\ [7h+4,8h+4].
+\]
+
+\paragraph{Condition (C0).} Level $0$, $c\in[0,8h+4]$: $V_1+V_1=[0,4h+2]$ and $V_1+V_2=[4h+2,8h+5]$. Levels $1\le\ell\le h+1$ (columns $c\in[0,8h+4]$ for $\ell\le h$, $c\in[0,7h+3]$ for $\ell=h+1$) are covered by Table~\ref{tab:F0}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\hline
+case & levels & column $c$ of the target $\ell s+c$ & sum, and range of the parameter\\
+\hline
+(a) & $1\le\ell\le h+1$ & $0\le c\le 2h+1-\ell$ & $\delta_{\ell-1}+v$, $v=c+\ell\in V_1$\\
+(b) & $2\le\ell\le h+1$ & $c=2h+1-\ell+2i$ & $\alpha_i+\delta_{\ell-1-i}$, $1\le i\le\ell-1$\\
+ & & $c=2h+\ell-2i$ & $\beta_i+\gamma_{\ell-1-i}$, $1\le i\le\ell-1$\\
+(c) & $1\le\ell\le h+1$ & $2h+\ell\le c\le 4h+2+\ell$ & $\gamma_{\ell-1}+v$, $v=c+2h+2-\ell\in V_2$\\
+(d) & $1\le\ell\le h+1$ & $4h+2-\ell\le c\le 6h+4-\ell$ & $\delta_{\ell-1}+v$, $v=c+\ell\in V_2$\\
+(e) & $2\le\ell\le h+1$ & $c=6h+3-\ell+2i$ & $\alpha_i+\beta_{\ell-i}$, $1\le i\le\ell-1$\\
+ & & $c=6h+4-\ell+2i$ & $\gamma_i+\delta_{\ell-1-i}$, $1\le i\le\ell-1$\\
+(f) & $1\le\ell\le h$ & $6h+3+\ell\le c\le 8h+4$ & $\alpha_\ell+v$, $v=c-2h-1-\ell\in V_2$\\
+\hline
+\end{tabular}
+\caption{Sums covering level $\ell\ge1$ of $[0,A-1]$ for $P_F(h)$.}\label{tab:F0}
+\end{table}
+
+The identities are: $\delta_{\ell-1}+c+\ell=\ell s+c$; $\alpha_i+\delta_{\ell-1-i}=\ell s+2h+1-\ell+2i$; $\beta_i+\gamma_{\ell-1-i}=(\ell-1)s+10h+5+\ell-2i=\ell s+2h+\ell-2i$ (as $10h+5=s+2h$); $\gamma_{\ell-1}+v=(\ell-1)s+8h+5+c=\ell s+c$; $\alpha_i+\beta_{\ell-i}=\ell s+6h+3-\ell+2i$; $\gamma_i+\delta_{\ell-1-i}=\ell s+6h+4-\ell+2i$; $\alpha_\ell+v=\ell s+c$. In (a) and (d), $v=c+\ell$ runs over $[\ell,2h+1]\subseteq V_1$ and over $V_2$; in (c) from $4h+2$ to $6h+4$; in (f) from $4h+2$ to $6h+3-\ell$. In (b) and (e) the indices $i$, $\ell-i$ lie in $[1,\ell-1]\subseteq[1,h]$ and $\ell-1-i$ in $[0,\ell-2]$; in (a), (c), (d) the index is $\ell-1\le h$, in (f) it is $\ell\le h$. The two parities of (b) give $[2h+3-\ell,2h-1+\ell]$ and $[2h+2-\ell,2h+\ell-2]$, together $[2h+2-\ell,2h-1+\ell]$; those of (e) give $[6h+5-\ell,6h+2+\ell]$. The ranges $[0,2h+1-\ell]$, $[2h+2-\ell,2h-1+\ell]$, $[2h+\ell,4h+2+\ell]$, $[4h+2-\ell,6h+4-\ell]$, $[6h+5-\ell,6h+2+\ell]$, $[6h+3+\ell,8h+4]$ follow one another without gaps ((c) ends at $4h+2+\ell\ge4h+1-\ell$; for $\ell=1$, (b) and (e) are empty, and (c) starts at $2h+1$ and (f) at $6h+4$, right after (a) and (d)). So levels $1,\dots,h$ are complete, and for $\ell=h+1$, where (f) is absent, (a)--(e) cover $[0,6h+2+\ell]=[0,7h+3]$.
+
+\paragraph{Condition (C1).} The points strictly below the profile are
+\[
+T_1:\ c=3h+1+u,\ 1-h\le u\le h,\ 0\le\ell\le h-1+u\ (u\le0),\ 0\le\ell\le h-u\ (u\ge1),
+\]
+with $y+A=(\ell+h+2)s+2h+u$, and
+\[
+T_2:\ c=7h+4+u,\ |u|\le h-1,\ 0\le\ell\le h-1-|u|,
+\]
+with $y+A=(\ell+h+2)s+6h+3+u$. The identities are $\alpha_i+\delta_j=(i+j+1)s+2h+i-j$, $\beta_i+\gamma_j=(i+j+1)s+2h+1-i+j$, $\alpha_i+\beta_j=(i+j)s+6h+3+i-j$ and $\gamma_i+\delta_j=(i+j+1)s+6h+3+i-j$. The sums are given in Table~\ref{tab:F1}. All indices are non-negative, since $\ell+h\ge|u|$ in $T_1$ and $T_2$.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llll}
+\hline
+region & points & sum & indices\\
+\hline
+$T_1$ & $\ell+h+u$ odd & $\alpha_i+\delta_j$ & $i=\frac{\ell+h+1+u}2$, $j=\frac{\ell+h+1-u}2$\\
+$T_1$ & $\ell+h+u$ even & $\beta_i+\gamma_j$ & $i=\frac{\ell+h+2-u}2$, $j=\frac{\ell+h+u}2$\\
+$T_2$ & $\ell+h+u$ even & $\alpha_i+\beta_j$ & $i=\frac{\ell+h+2+u}2$, $j=\frac{\ell+h+2-u}2$\\
+$T_2$ & $\ell+h+u$ odd & $\gamma_i+\delta_j$ & $i=\frac{\ell+h+1+u}2$, $j=\frac{\ell+h+1-u}2$\\
+\hline
+\end{tabular}
+\caption{Sums for condition (C1), family $F$.}\label{tab:F1}
+\end{table}
+
+\emph{$T_1$, odd.} $i\le h$ iff $\ell\le h-1-u$, $j\le h$ iff $\ell\le h-1+u$. For $u\le0$ both follow from $\ell\le h-1+u$; for $u\ge1$, $\ell=h-u$ has the wrong parity, so $\ell\le h-1-u\le h-1+u$.
+
+\emph{$T_1$, even.} $j\le h$ iff $\ell\le h-u$, $i\le h$ iff $\ell\le h-2+u$. For $u\le0$, $\ell=h-1+u$ has the wrong parity, so $\ell\le h-2+u\le h-u$; for $u\ge1$, $\ell\le h-u\le h-2+u$.
+
+\emph{$T_2$, even.} Both indices are at most $h$ iff $\ell\le h-2-|u|$; this holds because $\ell\le h-1-|u|$ and $\ell=h-1-|u|$ has the wrong parity.
+
+\emph{$T_2$, odd.} Both indices are at most $h$ iff $\ell\le h-1-|u|$.
+
+\paragraph{Condition (C2).} Let $t=c+\ell s\le A$, $c\ne7h+4$, $\ell>\lambda(c)$, and $A-t=gs+e$ with $0\le e\le8h+4$. If $c\le7h+3$, then $e=7h+4-c$ and $g=h+1-\ell\le h-\lambda(c)$; if $c\ge7h+5$, then $\ell\le h$, $e=15h+9-c\in[7h+5,8h+4]$ and $g=h-\ell\le8h+4-e$. Reading the profile: for $e\in[1,h]$, $g\le e$; for $e\in[h,3h+2]$ and $e\in[5h+3,7h+4]$, $g\le h$; for $e\in[3h+2,4h+2]$, $g\le4h+2-e$; for $e\in[4h+3,5h+3]$, $g\le e-4h-3$; for $e\in[7h+5,8h+4]$, $g\le8h+4-e$. So for $g\ge1$ the required $e$ lie in $[g,4h+2-g]\cup[4h+3+g,8h+4-g]$, and for $g=0$ any $e\in[0,8h+4]$ may occur. For $g=0$: $V_1-0=[0,2h+1]$, $V_2-V_1=[2h+1,6h+4]$ and $\delta_0-V_1=[6h+3,8h+4]$. For $1\le g\le h$ and $v\in V_1$: $\alpha_g-v$ gives $e\in[g,2h+1+g]$, $\beta_g-v$ gives $[2h+1-g,4h+2-g]$, $\gamma_g-v$ gives $[4h+3+g,6h+4+g]$, and $\delta_g-v$ gives $[6h+3-g,8h+4-g]$; the unions are $[g,4h+2-g]$ and $[4h+3+g,8h+4-g]$.
+
+\paragraph{Counts.} Lemmas~\ref{lem:red} and~\ref{lem:size} give Proposition~\ref{prop:F}; $n=4A+2sq$ with $k=2s+q+1$ and $8A=s^2+10s-3$ gives \eqref{eq:nF}, and $q=12h+5$ gives $n=224h^2+280h+86$.
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material contains Python programs that build the families $\BG$ and $\BF$ and check their sumsets, replay the case tables of the proofs, check Corollary~\ref{cor:every} and Remark~\ref{rem:sharp}, recompute Table~\ref{tab:exact} and the numbers of Section~\ref{sec:exact}, find by exhaustive search the largest range of a symmetric basis with $k\le 28$ elements, compare the main members with the symmetric Kl{\o}ve--Mossige class, and generate the coordinates of Figure~\ref{fig:G}; it also contains the Lean~4 formalization of Theorem~\ref{thm:main} and Corollary~\ref{cor:every}.
+
+{\small\begin{thebibliography}{99}
+\bibitem{Ch14} M.~F. Challis, Notes on ``Symmetric bases with large 2-range'', notes of 1993, arXiv:1409.6266, 2014.
+\bibitem{CR10} M.~F. Challis and J.~P. Robinson, Some extremal postage stamp bases, \emph{J. Integer Seq.} \textbf{13} (2010), Article 10.2.3.
+\bibitem{DL26} Discovery Lab, A Continuous Variational Principle for Restricted Additive 2-Bases, research manuscript v1.2.0, GitHub repository restricted-additive-2-bases, 12 December 2026, \url{https://github.com/yukari-C-byte/restricted-additive-2-bases}, accessed 14 December 2026. Unrefereed; its README states that AI systems produced the results, the proofs and the manuscript, under a human project lead.
+\bibitem{Er26} L. Eriksson, Breaking the 0.45 Barrier on Erd\H{o}s Problem \#791 via Joint-Jensen Fourier-Bochner Duality for Finite Additive $h$-Bases, AIRR working paper ARR-2026-57FV6BN1VB9PG8Q2, 9 December 2026, \url{https://airr.science/papers/ARR-2026-57FV6BN1VB9PG8Q2/}, accessed 14 December 2026. Unrefereed; the paper states that an autonomous mathematical research assistant discovered the method.
+\bibitem{Ha14} L. Habsieger, On finite additive $2$-bases, \emph{Trans. Amer. Math. Soc.} \textbf{366} (2014), 6629--6646.
+\bibitem{HH76} N. H\"ammerer and G. Hofmeister, Zu einer Vermutung von Rohrbach, \emph{J. Reine Angew. Math.} \textbf{286/287} (1976), 239--247.
+\bibitem{Kl80} T. Kl{\o}ve, A class of symmetric $2$-bases, \emph{Math. Scand.} \textbf{47} (1980), 177--180.
+\bibitem{Ko14} J. Kohonen, A meet-in-the-middle algorithm for finding extremal restricted additive $2$-bases, \emph{J. Integer Seq.} \textbf{17} (2014), Article 14.6.8. arXiv:1403.5945.
+\bibitem{Ko15} J. Kohonen, Early pruning in the restricted postage stamp problem, preprint, 2015. arXiv:1503.03416.
+\bibitem{Ko17} J. Kohonen, An improved lower bound for finite additive $2$-bases, \emph{J. Number Theory} \textbf{174} (2017), 518--524. arXiv:1606.04770.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science (LNAI) 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{Mo81} S. Mossige, Algorithms for computing the $h$-range of the postage stamp problem, \emph{Math. Comp.} \textbf{36} (1981), 575--582. Appendix by T. Kl{\o}ve and S. Mossige.
+\bibitem{Mo91} S. Mossige, Symmetric bases with large $2$-range for $k\le75$, research monograph, Department of Mathematics, University of Bergen, 1991. Cited in \cite{CR10,Ch14}.
+\bibitem{MPR69} L. Moser, J.~R. Pounder and J. Riddell, On the cardinality of $h$-bases for $n$, \emph{J. London Math. Soc.} \textbf{44} (1969), 397--407.
+\bibitem{Mr79} A. Mrose, Untere Schranken f\"ur die Reichweiten von Extremalbasen fester Ordnung, \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{48} (1979), 118--124.
+\bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \mbox{\url{https://oeis.org/A006638}} (sequence A006638).
+\bibitem{RC78} J. Riddell and C. Chan, Some extremal $2$-bases, \emph{Math. Comp.} \textbf{32} (1978), 630--634.
+\bibitem{RK21} R. Rajam\"aki and V. Koivunen, Sparse symmetric linear arrays with low redundancy and a contiguous sum co-array, \emph{IEEE Trans. Signal Process.} \textbf{69} (2021), 1697--1712. arXiv:2010.08977.
+\bibitem{RK26} R. Rajam\"aki and V. Koivunen, Sparse sensor arrays for active sensing: models, configurations and applications, in: M.~G. Amin (ed.), \emph{Sparse Arrays for Radar, Sonar, and Communications}, Wiley, 2024, Chapter~9. arXiv:2601.15126.
+\bibitem{Rob09} J.~P. Robinson, Some postage stamp $2$-bases, \emph{J. Integer Seq.} \textbf{12} (2009), Article 09.1.1.
+\bibitem{Ro37} H. Rohrbach, Ein Beitrag zur additiven Zahlentheorie, \emph{Math. Z.} \textbf{42} (1937), 1--30.
+\bibitem{SC26} 1337isnot1337 (GitHub user), Kohonen Question 3 -- must some extremal two-stamp basis be symmetric?, issue 1667 of the GitHub repository solved-conjectures, opened and closed 12 December 2026, \url{https://github.com/1337isnot1337/solved-conjectures/issues/1667}, accessed 14 December 2026. Unrefereed and self-reviewed; the repository credits the results to C. Davis with OpenAI Codex.
+\bibitem{TM26} autonomy414941 (GitHub user), pull request 215 of the GitHub repository truth-mines, merged 12 December 2026, \url{https://github.com/tomato414941/truth-mines/pull/215}, accessed 17 December 2026. Unrefereed; partly formalized in Lean~4.
+\bibitem{Yu09} G. Yu, Upper bounds for finite additive $2$-bases, \emph{Proc. Amer. Math. Soc.} \textbf{137} (2009), 11--18.
+\bibitem{YZ26} L. Yan and H. Zhao, Optimality of Kl{\o}ve arrays within the symmetric Kl{\o}ve--Mossige class, preprint, 2026. arXiv:2609.09239.
+\end{thebibliography}}
+
+\end{document}
